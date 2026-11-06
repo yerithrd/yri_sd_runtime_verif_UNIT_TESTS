@@ -26,7 +26,8 @@ mkdir -p ${HTML_RESULTS}
 
 # Generate our initial info
 lcov \
-	--rc lcov_branch_coverage=1 \
+	--ignore-errors mismatch \
+	--rc branch_coverage=1 \
 	-d "${SRC_DIR}" \
 	-c -o "${COV_DIR}/yr-tests-coverage.info"
  
@@ -35,7 +36,8 @@ lcov -r "${COV_DIR}/yr-tests-coverage.info" \
 	"*Qt*.framework*" \
 	"*.h" \
 	"*/tests/*" "*.moc" "moc_*" "*moc_*.cpp" "*/test/*" "*/build*/*" \
-	--rc lcov_branch_coverage=1 \
+	--ignore-errors mismatch \
+	--rc branch_coverage=1 \
 	-o "${COV_DIR}/yr-tests-coverage-filtered.info"
 
 # Generate the HTML files
