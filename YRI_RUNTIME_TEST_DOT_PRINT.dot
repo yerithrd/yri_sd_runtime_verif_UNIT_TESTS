@@ -1,4 +1,9 @@
 digraph "YRI_RUNTIME_TEST_DOT_PRINT" {
+D [label="FINAL_STATE(D):"];
 "" -> "D"
+
+D [label="FINAL_STATE(D):"];
+E [label="FINAL_STATE(E):"];
 "D" -> "E" [xlabel="'yerith'"];
+
 }
